@@ -12,16 +12,17 @@ app:
   description: |
     【PICO Space Program 参赛作品】
 
-    台球教练是一款运行在 PICO Space Pro 上的台球击球辅助应用。它通过彩色透视把真实球桌变成战术板：推荐下一杆打哪颗球、进哪个袋，并把瞄准线、假想球和母球走位直接叠加在桌面上，让你不用离开球桌就能看清每一杆。
+    台球教练是一款运行在 PICO Space Pro 上的无手柄台球辅助应用。戴上头显、手里拿着球杆，不用拿起手柄：眼睛看向哪颗球，画面里就给出这杆怎么打、往哪个袋口走；等你俯身准备出杆，应用把预测的击球线路直接投到真实球桌上。
 
     核心功能：
-    - 推荐击球：根据当前球位，在直接进袋、翻袋和解球方案中按难度排序，给出目标球、袋口与切角。
-    - 自由瞄准：由你决定瞄向，实时模拟母球路径、目标球走向与库边反弹，并判断这一杆能否进袋。
-    - 角度修正：显示当前瞄准与建议线的偏差角度和横向修正距离，帮助微调站位与出杆方向。
-    - 杆法力度：提供中杆、高杆、低杆、左右塞等击球点与轻、中、重三档力度，并计算相应的偏塞、投掷和母球走位。
-    - 快速标定：指向球桌三个角袋各扣一次扳机即可完成定位，之后打开应用只需几秒。
+    - 玩法卡片：进入应用后看向「中式八球 / 九球 / 斯诺克」卡片并捏合确认，台面尺寸、球组与合法目标球规则随玩法切换。
+    - 注视选球：眼睛看向目标球，高亮并显示这颗球的最佳击球方案（切角、难度、建议袋口、母球走位）。
+    - 俯身预测：检测到俯身瞄准姿态后，把假想球、母球线、目标球路线与母球走位投射在真实台面上。
+    - 自由瞄准：由你决定瞄向，实时模拟母球路径、目标球走向与库边反弹，并给出修正角度。
+    - 杆法与力度：提供中杆、高杆、低杆、左右塞等击球点与轻、中、重三档力度，计算偏塞、投掷和母球走位。
+    - 切换玩法：看向右侧「切换玩法」按钮并捏合即可重新选择玩法。
 
-    使用方式：戴上头显后按屏幕提示完成三点标定，即可在真实球桌上看到虚拟瞄准线与假想球；按右手控制器 B 键（或键盘 Tab）在推荐击球与自由瞄准之间切换。
+    使用方式：戴上头显后先看向玩法卡片并捏合确认；练习时看向目标球查看击球建议，俯身瞄准时线路会投射到桌面；需要换玩法时看向右侧按钮捏合。
 
     适用场景：台球初学者练习瞄准与走位、球房对局前的线路预演、教练讲解击球思路。
   # Required, select exactly 1 preset content tag key (avoid vibelab_server_all_apps_type_other when a specific tag applies):
@@ -39,26 +40,25 @@ app:
     - assets/detail-2.png
     - assets/detail-3.png
     - assets/detail-4.png
-    - assets/detail-5.png
   # Optional: 0-3 items; each item needs { file: "<.mp4, <= 500MB>", cover: "<JPG/PNG, 2560x1440, <= 5MB>" }
   videos: []
 
 version:
   # Required, max 50 characters (e.g. "1.0.0")
-  name: "0.001"
+  name: "0.002"
   # Required, max 1000 characters
   notes: |
-    首个公开版本：
-    - 三点角袋标定，快速定位真实球桌
-    - 推荐击球：直接、翻袋与解球方案，按难度排序
-    - 自由瞄准：实时模拟母球路径、目标球走向与库边反弹
-    - 瞄准偏差角度与横向修正距离提示
-    - 杆法与力度档位，展示偏塞、投掷和母球走位
-    - 虚拟球桌预览模式，可在无真实球桌时体验
+    0.002 更新：
+    - 无手柄交互：眼睛看球与看卡片，捏合确认，不再需要手柄
+    - 新增玩法卡片：中式八球、九球、斯诺克，台面、球组与规则随玩法切换
+    - 注视选球即时展示最佳击球方案与进袋路线
+    - 俯身瞄准时在真实台面投影预测线路
+    - 右侧「切换玩法」按钮，看向并捏合切换玩法
+    - 台面自动平面检测，无需手动三点标定
   # Optional: contact email, max 155 bytes
   contact_email: ""
   # Optional: review notes, max 1000 characters
-  review_notes: "首次运行请按屏幕提示指向球桌三个角袋并扣动扳机完成标定（如标定失败三次会自动回退到默认台位）。无真实球桌时可在模拟器使用虚拟球桌预览。应用需要彩色透视（VST）权限。"
+  review_notes: "应用运行在 PICO Space Pro 上，需要彩色透视（VST）、手部追踪与眼动追踪权限，不需要手柄。进入应用后看向玩法卡片并捏合确认开始；练习时看向目标球查看击球建议，俯身瞄准时线路投射到桌面；看向右侧「切换玩法」按钮并捏合可切换玩法；标定通过台面平面检测自动完成，如未检测到台面会自动使用虚拟球桌演示。"
 
 build:
   # Required: https://github.com/<owner>/<repo>
@@ -76,6 +76,7 @@ build:
   # Required: at least 1 of body_tracking | hand_tracking | eye_tracking | expression_simulation | avatar | mixed_reality | mixed_reality_capture | controller_support | none (none cannot be combined with others)
   features:
     - mixed_reality
-    - controller_support
+    - hand_tracking
+    - eye_tracking
   # Optional: 0-3 unique teammate names, max 20 characters each
   teammates: []
